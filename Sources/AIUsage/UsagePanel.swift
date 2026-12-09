@@ -1,0 +1,154 @@
+import SwiftUI
+
+struct UsagePanel: View {
+    var store: UsageStore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(store.entries) { entry in
+                ProviderSection(entry: entry)
+                    .padding(14)
+                Divider()
+            }
+            footer
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+        }
+        .frame(width: 320)
+    }
+
+    private var footer: some View {
+        HStack {
+            Button {
+                Task { await store.refresh() }
+            } label: {
+                Label("Refresh", systemImage: "arrow.clockwise")
+            }
+            .disabled(store.isRefreshing)
+            if store.isRefreshing {
+                ProgressView().controlSize(.small)
+            }
+            Spacer()
+            Button("Quit") { NSApplication.shared.terminate(nil) }
+                .keyboardShortcut("q")
+        }
+        .buttonStyle(.borderless)
+        .font(.callout)
+    }
+}
+
+private struct ProviderSection: View {
+    var entry: UsageStore.Entry
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Label(entry.provider.displayName, systemImage: entry.provider.symbol)
+                    .font(.headline)
+                Spacer()
+                if let plan = snapshot?.plan {
+                    Text(plan)
+                        .font(.caption.weight(.medium))
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(.quaternary, in: Capsule())
+                }
+            }
+
+            switch entry.state {
+            case .loading:
+                ProgressView().controlSize(.small)
+            case .loaded(let snapshot):
+                SnapshotView(snapshot: snapshot)
+            case .failed(let message, let last):
+                Label(message, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let last { SnapshotView(snapshot: last).opacity(0.6) }
+            }
+        }
+    }
+
+    private var snapshot: ProviderSnapshot? {
+        switch entry.state {
+        case .loaded(let s): s
+        case .failed(_, let last): last
+        case .loading: nil
+        }
+    }
+}
+
+private struct SnapshotView: View {
+    var snapshot: ProviderSnapshot
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if snapshot.limits.isEmpty {
+                Text("No active limits reported.").font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(snapshot.limits) { LimitRow(limit: $0) }
+
+            if !snapshot.breakdown.isEmpty {
+                Text(snapshot.breakdown
+                        .map { "\($0.label) \(Int($0.percent))%" }
+                        .joined(separator: " · "))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            if let spend = snapshot.spend {
+                HStack {
+                    Text("Extra usage").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(spendText(spend)).monospacedDigit()
+                }
+                .font(.caption)
+            }
+
+            Text("Updated \(snapshot.fetchedAt, style: .relative) ago")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+    }
+
+    private func spendText(_ spend: SpendInfo) -> String {
+        let used = spend.used.formatted(.currency(code: spend.currency))
+        guard spend.enabled else { return "off (\(used) used)" }
+        if let limit = spend.limit {
+            return "\(used) / \(limit.formatted(.currency(code: spend.currency)))"
+        }
+        return used
+    }
+}
+
+private struct LimitRow: View {
+    var limit: LimitWindow
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(limit.label).font(.callout)
+                Spacer()
+                Text("\(Int(limit.percent.rounded()))%")
+                    .font(.callout.weight(.semibold))
+                    .monospacedDigit()
+            }
+            ProgressView(value: min(limit.percent, 100), total: 100)
+                .tint(tint)
+            if let resetsAt = limit.resetsAt {
+                Text("Resets \(resetsAt, style: .relative) · \(resetsAt.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .opacity(limit.isActive ? 1 : 0.55)
+    }
+
+    private var tint: Color {
+        switch limit.percent {
+        case ..<60: .green
+        case ..<85: .orange
+        default: .red
+        }
+    }
+}

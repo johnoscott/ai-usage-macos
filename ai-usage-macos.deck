@@ -1,0 +1,33 @@
+kind: deck.project
+schema_version: 1
+project:
+  id: efU22i7Y
+  display_name: ai-usage-macos
+  color_hex: ""
+workspace:
+  name: ai-usage-macos
+  agent_selection:
+    assigned_system_prompt_ids: []
+  settings_overrides:
+    artifacts.defaultOpenMode: preview
+    artifacts.directory: artifacts
+    artifacts.watchedByDefault: true
+    codingAgent.chat.linkOpenPreference: browserComponent
+    debugGenerateMarkdown: false
+    debugMarkdownPeriod: 5
+    deck.actionBar.inactiveKinds: []
+    iconSymbolName: folder
+    layoutPreset:
+      kind: presetClaudeWithTerminal
+    project.layout: flat
+    resumeCommand: ""
+    shell: ""
+    startupCommand: ""
+    tags: []
+directories:
+  - name: ai-usage-macos
+    role: primary
+    path:
+      base: project_directory
+      path: .
+      absolute_hint: /Users/jscott/Developer/ai-usage-macos
