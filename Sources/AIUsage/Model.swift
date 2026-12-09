@@ -32,9 +32,9 @@ struct ProviderSnapshot: Sendable, Equatable {
     var breakdown: [BreakdownRow] = []
     var fetchedAt: Date = .now
 
-    /// The figure shown in the menu bar: the most-used active window.
-    var headlinePercent: Double? {
-        limits.filter(\.isActive).map(\.percent).max()
+    /// The limit shown in the menu bar: the most-used active window.
+    var headlineLimit: LimitWindow? {
+        limits.filter(\.isActive).max { $0.percent < $1.percent }
     }
 }
 

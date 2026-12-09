@@ -30,15 +30,16 @@ final class UsageStore {
         startPolling()
     }
 
-    /// The menu bar figure: the highest active usage across all providers.
-    var headlinePercent: Double? {
-        entries.compactMap { entry -> Double? in
+    /// The menu bar figure: the most-used active limit across all providers.
+    /// Its reset time drives the "1 DAY LEFT" caption.
+    var headlineLimit: LimitWindow? {
+        entries.compactMap { entry -> LimitWindow? in
             switch entry.state {
-            case .loaded(let snapshot): snapshot.headlinePercent
-            case .failed(_, let last): last?.headlinePercent
+            case .loaded(let snapshot): snapshot.headlineLimit
+            case .failed(_, let last): last?.headlineLimit
             case .loading: nil
             }
-        }.max()
+        }.max { $0.percent < $1.percent }
     }
 
     func refresh() async {
@@ -57,7 +58,7 @@ final class UsageStore {
             for await (index, result) in group {
                 switch result {
                 case .success(let snapshot):
-                    log.info("\(self.entries[index].provider.id, privacy: .public): ok, headline \(snapshot.headlinePercent ?? -1, privacy: .public)%")
+                    log.info("\(self.entries[index].provider.id, privacy: .public): ok, headline \(snapshot.headlineLimit?.percent ?? -1, privacy: .public)%")
                     entries[index].state = .loaded(snapshot)
                 case .failure(let error):
                     log.error("\(self.entries[index].provider.id, privacy: .public): \(error.localizedDescription, privacy: .public)")
