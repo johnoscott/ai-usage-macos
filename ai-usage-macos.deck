@@ -3,7 +3,7 @@ schema_version: 1
 project:
   id: efU22i7Y
   display_name: ai-usage-macos
-  color_hex: ""
+  color_hex: "#4FC3F7"
 workspace:
   name: ai-usage-macos
   agent_selection:

@@ -10,6 +10,11 @@ let allProviders: [any UsageProvider] = [
 @main
 enum Entry {
     static func main() {
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--doc-shots"), i + 1 < args.count {
+            MainActor.assumeIsolated { DocShots.run(to: args[i + 1]) }
+            exit(0)
+        }
         if let i = CommandLine.arguments.firstIndex(of: "--render-label"), i + 1 < CommandLine.arguments.count {
             // Debug: draw sample menu bar labels to a PNG (black on white) to check layout.
             MainActor.assumeIsolated { DebugPrint.renderLabels(to: CommandLine.arguments[i + 1]) }

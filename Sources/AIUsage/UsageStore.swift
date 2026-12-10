@@ -30,6 +30,11 @@ final class UsageStore {
         startPolling()
     }
 
+    /// A store with fixed entries that never fetches: for drawing the docs screenshots.
+    init(fixed: [Entry]) {
+        entries = fixed
+    }
+
     /// The menu bar figure: the most-used active limit across all providers.
     /// Its reset time drives the "1 DAY LEFT" caption.
     var headlineLimit: LimitWindow? {
