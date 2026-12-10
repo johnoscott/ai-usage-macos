@@ -133,8 +133,7 @@ private struct LimitRow: View {
                     .font(.callout.weight(.semibold))
                     .monospacedDigit()
             }
-            ProgressView(value: min(limit.percent, 100), total: 100)
-                .tint(tint)
+            UsageBar(fraction: limit.percent / 100, color: tint)
             if let resetsAt = limit.resetsAt {
                 Text("Resets \(resetsAt, style: .relative) · \(resetsAt.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
                     .font(.caption2)
@@ -150,5 +149,25 @@ private struct LimitRow: View {
         case ..<85: .orange
         default: .red
         }
+    }
+}
+
+/// A drawn bar rather than a native ProgressView: a native bar turns grey whenever its window is not active (the
+/// panel often is not), which hides the green / orange / red the bar exists to show.
+private struct UsageBar: View {
+    var fraction: Double
+    var color: Color
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.quaternary)
+                Capsule().fill(color)
+                    .frame(width: max(fraction > 0 ? 6 : 0, geo.size.width * min(max(fraction, 0), 1)))
+            }
+        }
+        .frame(height: 6)
+        .accessibilityElement()
+        .accessibilityLabel("\(Int((fraction * 100).rounded())) percent used")
     }
 }

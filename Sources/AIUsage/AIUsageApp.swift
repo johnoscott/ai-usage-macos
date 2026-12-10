@@ -10,7 +10,12 @@ let allProviders: [any UsageProvider] = [
 @main
 enum Entry {
     static func main() {
-        if CommandLine.arguments.contains("--print") {
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--doc-shots"), i + 1 < args.count {
+            MainActor.assumeIsolated { DocShots.run(to: args[i + 1]) }
+            exit(0)
+        }
+        if args.contains("--print") {
             Task {
                 await DebugPrint.run(allProviders)
                 exit(0)

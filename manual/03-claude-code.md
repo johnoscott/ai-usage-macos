@@ -16,7 +16,9 @@ So if the login has expired and you have not used Claude Code since, AI Usage as
 
 ## Messages and what to do
 
-When a fetch fails, the Claude Code section of the panel shows one of these messages.
+When a fetch fails, the Claude Code section of the panel shows one of these messages in orange, with the last numbers it did get faded underneath.
+
+![The Claude Code section with the orange message "Claude Code login expired — run claude once to refresh it." above the last numbers, faded.](images/panel-error.png)
 
 - `` Claude Code login expired — run `claude` once to refresh it. ``
 

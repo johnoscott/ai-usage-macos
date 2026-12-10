@@ -5,12 +5,13 @@
 #   make docs          — build the manual site (manual/*.md → docs/, which GitHub Pages serves)
 #   make docs-preview  — serve docs/ at http://127.0.0.1:8000/ai-usage-macos/ the way Pages does
 #   make docs-check    — rebuild and fail if docs/ changed (a hand edit, or a forgotten make docs)
+#   make docs-shots    — redraw the manual's screenshots (manual/images) from the app's real views
 
 APP_NAME   := AI Usage
 EXECUTABLE := AIUsage
 BUNDLE     := build/$(APP_NAME).app
 
-.PHONY: build dev run bundle clean docs docs-preview docs-check
+.PHONY: build dev run bundle clean docs docs-preview docs-check docs-shots
 
 build:
 	swift build
@@ -34,6 +35,9 @@ clean:
 docs:
 	python3 tools/docs-build.py
 	tools/stamp.sh
+
+docs-shots: build
+	.build/debug/$(EXECUTABLE) --doc-shots manual/images
 
 docs-preview:
 	python3 tools/docs-serve.py

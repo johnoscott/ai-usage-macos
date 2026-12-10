@@ -22,7 +22,11 @@ make dev
 
 ## Where to find it
 
-The app has no window and no Dock icon. Look for a small gauge and a percentage near the right-hand end of the menu bar. Click it to open the panel with the details; [The menu bar and panel](02-the-menu-bar-and-panel.md) explains what each part means.
+The app has no window and no Dock icon. Look for a small gauge and a percentage near the right-hand end of the menu bar.
+
+![AI Usage in the menu bar, a gauge icon and 64%, shown in a light and a dark menu bar.](images/menu-bar.png)
+
+Click it to open the panel with the details; [The menu bar and panel](02-the-menu-bar-and-panel.md) explains what each part means.
 
 To quit, open the panel and click **Quit**, or press **Cmd-Q** while it is open.
 

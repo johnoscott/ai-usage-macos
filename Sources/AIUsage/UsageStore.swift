@@ -30,6 +30,11 @@ final class UsageStore {
         startPolling()
     }
 
+    /// A store with fixed entries that never fetches: for drawing the docs screenshots.
+    init(fixed: [Entry]) {
+        entries = fixed
+    }
+
     /// The menu bar figure: the highest active usage across all providers.
     var headlinePercent: Double? {
         entries.compactMap { entry -> Double? in

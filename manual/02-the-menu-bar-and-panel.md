@@ -6,9 +6,13 @@ The menu bar shows one number: the highest usage across every limit the app know
 
 A gauge icon followed by a percentage, for example `58%`. It is the most-used of your *active* limits, rounded to a whole number. While the app is still fetching, or when no limit could be read, it shows `–` instead.
 
+![The menu bar item, a gauge and 64%, in a light and a dark menu bar.](images/menu-bar.png)
+
 ## The panel
 
 Each vendor has its own section. Its heading has the vendor's name and, on the right, your plan, such as `Max 20x`.
+
+![The panel for a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, and a faded weekly Fable limit at 12% that is not in effect. Below them, the split between Claude Code and chats, extra usage turned off, and when the numbers were updated.](images/panel.png)
 
 ### Limits
 
