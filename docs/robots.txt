@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johnoscott.github.io/ai-usage-macos/sitemap.xml
