@@ -25,6 +25,7 @@ bundle: build
 
 dev: bundle
 	-pkill -x $(EXECUTABLE)
+	@while pgrep -x $(EXECUTABLE) >/dev/null; do sleep 0.1; done
 	open "$(BUNDLE)"
 
 run: dev

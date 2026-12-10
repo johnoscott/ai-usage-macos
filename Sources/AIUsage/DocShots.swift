@@ -28,6 +28,7 @@ enum DocShots {
     // MARK: - Sample data (a Max plan two days before its weekly reset)
 
     private static let now = Date()
+    private static let weeklyReset = now.addingTimeInterval(2 * 86_400 + 5 * 3600)
     private static var sample: ProviderSnapshot {
         ProviderSnapshot(
             plan: "Max 5x",
@@ -35,9 +36,9 @@ enum DocShots {
                 LimitWindow(id: "session", label: "5-hour session", percent: 23,
                             resetsAt: now.addingTimeInterval(3 * 3600 + 20 * 60)),
                 LimitWindow(id: "weekly", label: "Weekly · all models", percent: 64,
-                            resetsAt: now.addingTimeInterval(2 * 86_400 + 5 * 3600)),
+                            resetsAt: weeklyReset),
                 LimitWindow(id: "weekly-fable", label: "Weekly · Fable", percent: 12,
-                            resetsAt: now.addingTimeInterval(2 * 86_400 + 5 * 3600), isActive: false),
+                            resetsAt: weeklyReset, isActive: false),
             ],
             spend: SpendInfo(used: 0, limit: 50, currency: "USD", enabled: false),
             breakdown: [
@@ -77,7 +78,10 @@ enum DocShots {
         HStack(spacing: 18) {
             Spacer()
             Image(systemName: "wifi")
-            MenuBarLabel(percent: 64)
+            // The same template image the real status item shows, tinted like the menu bar tints it.
+            Image(nsImage: MenuBarLabel.render(
+                percent: 64, caption: MenuBarLabel.timeLeftCaption(until: weeklyReset, now: now)))
+                .renderingMode(.template)
             Text(now.formatted(.dateTime.weekday(.abbreviated).hour().minute()))
         }
         .font(.system(size: 13))

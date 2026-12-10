@@ -29,9 +29,9 @@ make dev
 
 ## Where to find it
 
-The app has no window and no Dock icon. Look for a small gauge and a percentage near the right-hand end of the menu bar.
+The app has no window and no Dock icon. Look for a small gauge and a percentage, with the time left in small capitals underneath, near the right-hand end of the menu bar.
 
-![AI Usage in the menu bar, a gauge icon and 64%, shown in a light and a dark menu bar.](https://johnoscott.github.io/ai-usage-macos/images/menu-bar.png)
+![AI Usage in the menu bar, a gauge icon and 64% with 2 DAYS LEFT underneath, shown in a light and a dark menu bar.](https://johnoscott.github.io/ai-usage-macos/images/menu-bar.png)
 
 Click it to open the panel with the details; [The menu bar and panel](https://johnoscott.github.io/ai-usage-macos/the-menu-bar-and-panel.md) explains what each part means.
 

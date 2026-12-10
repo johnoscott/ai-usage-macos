@@ -6,13 +6,17 @@ The menu bar shows one number: the highest usage across every limit the app know
 
 A gauge icon followed by a percentage, for example `58%`. It is the most-used of your *active* limits, rounded to a whole number. While the app is still fetching, or when no limit could be read, it shows `–` instead.
 
-![The menu bar item, a gauge and 64%, in a light and a dark menu bar.](images/menu-bar.png)
+Under the percentage, in small capitals, is the time left before that limit resets, such as `2 DAYS LEFT`. Under a day it counts in hours (`5 HRS LEFT`), and under an hour in minutes (`40 MIN LEFT`). It shows `RESETTING` once the reset time has passed and the new numbers have not arrived yet.
+
+![The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar.](images/menu-bar.png)
+
+To hide the time left and show the percentage on its own, clear **Show time left in menu bar** at the bottom of the panel.
 
 ## The panel
 
 Each vendor has its own section. Its heading has the vendor's name and, on the right, your plan, such as `Max 20x`.
 
-![The panel for a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, and a faded weekly Fable limit at 12% that is not in effect. Below them, the split between Claude Code and chats, extra usage turned off, and when the numbers were updated.](images/panel.png)
+![The panel for a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, and a faded weekly Fable limit at 12% that is not in effect. Below them, the split between Claude Code and chats, extra usage turned off, when the numbers were updated, and the Show time left in menu bar checkbox, ticked.](images/panel.png)
 
 ### Limits
 
@@ -37,6 +41,7 @@ A limit that exists on your plan but is not in effect right now is shown faded. 
 - **Where it went.** A line such as `Claude Code 100%` splits this week's usage by where you used it (Claude Code, chats and so on), when the vendor reports it.
 - **Extra usage.** Pay-as-you-go spending past your plan's limits. It shows the amount used and the monthly cap, or `off` with the amount used when you have not turned it on.
 - **Updated.** How long ago these numbers were fetched, as a timer that keeps counting up.
+- **Show time left in menu bar.** Turns the time-left line under the menu bar percentage on or off. It is on to start with.
 
 ## Refreshing
 

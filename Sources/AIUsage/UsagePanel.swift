@@ -2,6 +2,7 @@ import SwiftUI
 
 struct UsagePanel: View {
     var store: UsageStore
+    @AppStorage(Settings.showTimeLeft) private var showTimeLeft = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -10,6 +11,11 @@ struct UsagePanel: View {
                     .padding(14)
                 Divider()
             }
+            Toggle("Show time left in menu bar", isOn: $showTimeLeft)
+                .toggleStyle(.checkbox)
+                .font(.callout)
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
             footer
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
