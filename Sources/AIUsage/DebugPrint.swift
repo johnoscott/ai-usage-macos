@@ -25,10 +25,11 @@ enum DebugPrint {
     /// Draw sample labels at 4x onto white so the template image is visible.
     @MainActor
     static func renderLabels(to path: String) {
-        let samples: [(Double?, String?)] = [
-            (58, "1 DAY LEFT"), (91, "5 HRS LEFT"), (7, "6 DAYS LEFT"), (58, nil), (nil, nil),
+        let samples: [(Double?, String?, Bool)] = [
+            (58, "1 DAY LEFT", false), (91, "5 HRS LEFT", false), (7, "6 DAYS LEFT", false), (58, nil, false),
+            (nil, nil, false), (70, "3 HRS LEFT", true), (70, nil, true),
         ]
-        let images = samples.map { MenuBarLabel.render(percent: $0.0, caption: $0.1) }
+        let images = samples.map { MenuBarLabel.render(percent: $0.0, caption: $0.1, warning: $0.2) }
         let gap: CGFloat = 12
         let width = images.map(\.size.width).reduce(0, +) + gap * CGFloat(images.count + 1)
         let height: CGFloat = 30

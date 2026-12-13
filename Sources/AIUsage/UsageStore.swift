@@ -57,6 +57,11 @@ final class UsageStore {
         }.max { $0.percent < $1.percent }
     }
 
+    /// True when any vendor's last fetch failed: the menu bar shows an orange dot.
+    var hasFailure: Bool {
+        entries.contains { if case .failed = $0.state { true } else { false } }
+    }
+
     func refresh() async {
         guard !isRefreshing else { return }
         isRefreshing = true

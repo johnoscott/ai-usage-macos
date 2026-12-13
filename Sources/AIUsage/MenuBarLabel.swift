@@ -6,24 +6,34 @@ import SwiftUI
 /// (gauge + percent on top, tiny "1 DAY LEFT" caption below) is drawn into a
 /// single template image. Template images take the menu bar's own colour in
 /// light/dark mode and when highlighted.
+///
+/// With `warning` set (a vendor could not be updated) the label gains an orange dot. A template image can
+/// only be one colour, so that image is drawn in full colour instead, in the menu bar's ink for the current
+/// appearance.
 struct MenuBarLabel: View {
     var percent: Double?
     var resetsAt: Date?
     var showCaption: Bool
+    var warning: Bool = false
     var now: Date = .now
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         Image(nsImage: Self.render(percent: percent,
-                                   caption: showCaption ? Self.timeLeftCaption(until: resetsAt, now: now) : nil))
+                                   caption: showCaption ? Self.timeLeftCaption(until: resetsAt, now: now) : nil,
+                                   warning: warning,
+                                   ink: colorScheme == .dark ? .white : .black))
     }
 
+    /// `ink` is used only for a warning image; otherwise the image is a black template.
     @MainActor
-    static func render(percent: Double?, caption: String?) -> NSImage {
-        let content = LabelContent(percent: percent, caption: caption)
+    static func render(percent: Double?, caption: String?, warning: Bool = false, ink: Color = .black) -> NSImage {
+        let content = LabelContent(percent: percent, caption: caption, warning: warning)
+            .foregroundStyle(warning ? ink : .black)
         let renderer = ImageRenderer(content: content)
         renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
         let image = renderer.nsImage ?? NSImage()
-        image.isTemplate = true
+        image.isTemplate = !warning
         return image
     }
 
@@ -40,10 +50,11 @@ struct MenuBarLabel: View {
     }
 }
 
-/// The drawn label. Black on clear; the template flag supplies the real colour.
+/// The drawn label, in the caller's foreground colour, plus an orange dot when `warning` is set.
 private struct LabelContent: View {
     var percent: Double?
     var caption: String?
+    var warning: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -53,6 +64,12 @@ private struct LabelContent: View {
                 Text(percent.map { "\(Int($0.rounded()))%" } ?? "–")
                     .font(.system(size: caption == nil ? 13 : 11, weight: .semibold))
                     .monospacedDigit()
+                if warning {
+                    Circle()
+                        .fill(Color.orange)
+                        .frame(width: 6, height: 6)
+                        .alignmentGuide(VerticalAlignment.center) { $0[.bottom] + 1 }
+                }
             }
             if let caption {
                 Text(caption)
@@ -61,7 +78,6 @@ private struct LabelContent: View {
                     .fixedSize()
             }
         }
-        .foregroundStyle(.black)
         .padding(.horizontal, 1)
         .frame(height: 22)
     }
