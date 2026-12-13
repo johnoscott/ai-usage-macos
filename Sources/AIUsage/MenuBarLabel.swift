@@ -10,10 +10,11 @@ struct MenuBarLabel: View {
     var percent: Double?
     var resetsAt: Date?
     var showCaption: Bool
+    var now: Date = .now
 
     var body: some View {
         Image(nsImage: Self.render(percent: percent,
-                                   caption: showCaption ? Self.timeLeftCaption(until: resetsAt) : nil))
+                                   caption: showCaption ? Self.timeLeftCaption(until: resetsAt, now: now) : nil))
     }
 
     @MainActor

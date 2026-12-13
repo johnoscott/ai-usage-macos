@@ -24,7 +24,7 @@ Each limit has a row:
 
 - **Its name**, such as `Weekly · all models` or `5-hour session`. A limit that applies to one model names it, such as `Weekly · Fable`.
 - **The percentage used**, and a bar showing the same.
-- **When it resets**: a line starting `Resets`, with the time left as a countdown and then the day and time it resets.
+- **When it resets**: a line starting `Resets`, with the time left as a countdown and then the day and time it resets. Once that time has passed, the line reads `Reset` followed by the day and time, and then `waiting for new numbers`, until the next fetch brings the new limit.
 
 The bar's colour tells you how close you are:
 

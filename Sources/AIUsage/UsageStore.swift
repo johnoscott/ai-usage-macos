@@ -22,12 +22,22 @@ final class UsageStore {
     private(set) var entries: [Entry]
     private(set) var isRefreshing = false
     private var pollTask: Task<Void, Never>?
+    private var clockTask: Task<Void, Never>?
+
+    /// The time, a minute at a time, so "N HRS LEFT" in the menu bar counts down between fetches.
+    private(set) var now = Date()
 
     static let pollInterval: Duration = .seconds(300)
 
     init(providers: [any UsageProvider]) {
         entries = providers.map { Entry(provider: $0) }
         startPolling()
+        clockTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+                self?.now = Date()
+            }
+        }
     }
 
     /// A store with fixed entries that never fetches: for drawing the docs screenshots.

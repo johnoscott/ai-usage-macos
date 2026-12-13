@@ -42,7 +42,8 @@ struct AIUsageApp: App {
         } label: {
             MenuBarLabel(percent: store.headlineLimit?.percent,
                          resetsAt: store.headlineLimit?.resetsAt,
-                         showCaption: showTimeLeft)
+                         showCaption: showTimeLeft,
+                         now: store.now)
         }
         .menuBarExtraStyle(.window)
     }
