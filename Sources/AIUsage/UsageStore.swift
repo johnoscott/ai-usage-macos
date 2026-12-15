@@ -11,12 +11,32 @@ final class UsageStore {
         case loading
         case loaded(ProviderSnapshot)
         case failed(String, last: ProviderSnapshot?)
+        /// The vendor's tool isn't on this Mac: shown as one quiet line, never as a warning.
+        case unavailable(String)
     }
 
     struct Entry: Identifiable {
         let provider: any UsageProvider
         var state: State = .loading
         var id: String { provider.id }
+
+        /// The newest numbers this vendor has given, even if the latest fetch failed.
+        var snapshot: ProviderSnapshot? {
+            switch state {
+            case .loaded(let s): s
+            case .failed(_, let last): last
+            case .loading, .unavailable: nil
+            }
+        }
+
+        var isFailing: Bool { if case .failed = state { true } else { false } }
+    }
+
+    /// One vendor's part of the menu bar label.
+    struct VendorHeadline: Identifiable, Sendable {
+        var id: String
+        var limit: LimitWindow?
+        var failed: Bool
     }
 
     private(set) var entries: [Entry]
@@ -48,18 +68,20 @@ final class UsageStore {
     /// The menu bar figure: the most-used active limit across all providers.
     /// Its reset time drives the "1 DAY LEFT" caption.
     var headlineLimit: LimitWindow? {
-        entries.compactMap { entry -> LimitWindow? in
-            switch entry.state {
-            case .loaded(let snapshot): snapshot.headlineLimit
-            case .failed(_, let last): last?.headlineLimit
-            case .loading: nil
-            }
-        }.max { $0.percent < $1.percent }
+        entries.compactMap { $0.snapshot?.headlineLimit }.max { $0.percent < $1.percent }
+    }
+
+    /// Each vendor that could be shown in the menu bar (not the ones whose tool isn't installed), in order.
+    var vendorHeadlines: [VendorHeadline] {
+        entries.compactMap { entry in
+            if case .unavailable = entry.state { return nil }
+            return VendorHeadline(id: entry.id, limit: entry.snapshot?.headlineLimit, failed: entry.isFailing)
+        }
     }
 
     /// True when any vendor's last fetch failed: the menu bar shows an orange dot.
     var hasFailure: Bool {
-        entries.contains { if case .failed = $0.state { true } else { false } }
+        entries.contains(where: \.isFailing)
     }
 
     func refresh() async {
@@ -80,6 +102,9 @@ final class UsageStore {
                 case .success(let snapshot):
                     log.info("\(self.entries[index].provider.id, privacy: .public): ok, headline \(snapshot.headlineLimit?.percent ?? -1, privacy: .public)%")
                     entries[index].state = .loaded(snapshot)
+                case .failure(let error as ProviderError) where error.kind == .notInstalled:
+                    log.info("\(self.entries[index].provider.id, privacy: .public): not installed")
+                    entries[index].state = .unavailable(error.message)
                 case .failure(let error):
                     log.error("\(self.entries[index].provider.id, privacy: .public): \(error.localizedDescription, privacy: .public)")
                     entries[index].state = .failed(error.localizedDescription, last: lastSnapshot(index))
@@ -89,11 +114,7 @@ final class UsageStore {
     }
 
     private func lastSnapshot(_ index: Int) -> ProviderSnapshot? {
-        switch entries[index].state {
-        case .loaded(let snapshot): snapshot
-        case .failed(_, let last): last
-        case .loading: nil
-        }
+        entries[index].snapshot
     }
 
     private func startPolling() {

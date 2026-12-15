@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-15 — 004 Google Antigravity Usage
+
+### Added
+- Google Antigravity beside Claude Code. The panel shows its Gemini and Claude & GPT limits, weekly and 5-hour, and its AI credits with a "Get more" link. The numbers come from the `agy` command-line tool, and checking them uses no quota.
+- Limits that haven't started yet are faded and read "Not started: begins when you first use it".
+- **Menu bar shows**: one headline, each vendor (the default), bars, bars with figures, or the most-used vendor.
+- **Vendor colours in menu bar**: shows the Claude and Antigravity marks in colour.
+- Each vendor's section in the panel is headed by its mark.
+- A Google Antigravity page in the manual.
+
+### Changed
+- The headline percentage is the highest active limit across all vendors.
+- The orange dot marks the vendor whose update failed.
+
+### Fixed
+- The menu bar gauge was drawn black in a dark menu bar when the orange dot showed.
+- In "Most-used vendor", the percentage could be cut off as "…".
+
+### Notes
+- If agy isn't installed, Antigravity shows one grey "not found" line, with no warning dot.
+- If agy is signed out, the panel says so and the app never opens a browser to sign in. It doesn't ask again for 30 minutes.
+
 ## 2026-12-15 — 003 Stale Usage Warning
 
 ### Added

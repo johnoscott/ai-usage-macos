@@ -13,3 +13,4 @@ Each link is the Markdown version of a manual page; the HTML page is the same UR
 - [Privacy and credentials](https://johnoscott.github.io/ai-usage-macos/privacy-and-credentials.md): know exactly what the app reads, what it sends, and what it never touches.
 - [Vendors](https://johnoscott.github.io/ai-usage-macos/vendors.md): check which coding agents are supported and which are planned.
 - [Troubleshooting and FAQ](https://johnoscott.github.io/ai-usage-macos/troubleshooting-and-faq.md): find out why a number is missing or looks wrong.
+- [Google Antigravity](https://johnoscott.github.io/ai-usage-macos/google-antigravity.md): see where Antigravity's limits come from, and fix the messages it can show.

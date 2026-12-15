@@ -3,6 +3,8 @@ import SwiftUI
 struct UsagePanel: View {
     var store: UsageStore
     @AppStorage(Settings.showTimeLeft) private var showTimeLeft = true
+    @AppStorage(Settings.menuBarStyle) private var style = Settings.defaultStyle
+    @AppStorage(Settings.brandColours) private var brandColours = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -11,11 +13,21 @@ struct UsagePanel: View {
                     .padding(14)
                 Divider()
             }
-            Toggle("Show time left in menu bar", isOn: $showTimeLeft)
-                .toggleStyle(.checkbox)
-                .font(.callout)
-                .padding(.horizontal, 14)
-                .padding(.top, 10)
+            VStack(alignment: .leading, spacing: 6) {
+                Picker("Menu bar shows", selection: $style) {
+                    ForEach(MenuBarStyle.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.menu)
+                .fixedSize()
+                Toggle("Show time left in menu bar", isOn: $showTimeLeft)
+                    .toggleStyle(.checkbox)
+                Toggle("Vendor colours in menu bar", isOn: $brandColours)
+                    .toggleStyle(.checkbox)
+                    .disabled(style == .headline)
+            }
+            .font(.callout)
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
             footer
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
@@ -49,8 +61,16 @@ private struct ProviderSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Label(entry.provider.displayName, systemImage: entry.provider.symbol)
-                    .font(.headline)
+                Label {
+                    Text(entry.provider.displayName)
+                } icon: {
+                    if let mark = BrandIcon.image(for: entry.provider.id) {
+                        Image(nsImage: mark).interpolation(.none).resizable().frame(width: 15, height: 15)
+                    } else {
+                        Image(systemName: entry.provider.symbol)
+                    }
+                }
+                .font(.headline)
                 Spacer()
                 if let plan = snapshot?.plan {
                     Text(plan)
@@ -71,17 +91,16 @@ private struct ProviderSection: View {
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                 if let last { SnapshotView(snapshot: last).opacity(0.6) }
+            case .unavailable(let message):
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
-    private var snapshot: ProviderSnapshot? {
-        switch entry.state {
-        case .loaded(let s): s
-        case .failed(_, let last): last
-        case .loading: nil
-        }
-    }
+    private var snapshot: ProviderSnapshot? { entry.snapshot }
 }
 
 private struct SnapshotView: View {
@@ -100,6 +119,18 @@ private struct SnapshotView: View {
                         .joined(separator: " · "))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+            }
+
+            if let credits = snapshot.credits {
+                HStack {
+                    Text("AI credits").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(credits.remaining.formatted()).monospacedDigit()
+                    if let url = credits.upgradeURL {
+                        Link("Get more", destination: url)
+                    }
+                }
+                .font(.caption)
             }
 
             if let spend = snapshot.spend {
@@ -140,7 +171,11 @@ private struct LimitRow: View {
                     .monospacedDigit()
             }
             UsageBar(fraction: limit.percent / 100, color: tint)
-            if let resetsAt = limit.resetsAt {
+            if limit.notStarted {
+                Text("Not started: begins when you first use it")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if let resetsAt = limit.resetsAt {
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     let when = resetsAt.formatted(.dateTime.weekday(.abbreviated).hour().minute())
                     // A relative time in the past reads like one in the future ("2 days, 5 hr"), so say it.
@@ -153,6 +188,7 @@ private struct LimitRow: View {
             }
         }
         .opacity(limit.isActive ? 1 : 0.55)
+        .help(limit.detail ?? "")
     }
 
     private var tint: Color {

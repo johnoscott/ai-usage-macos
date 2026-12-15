@@ -3,6 +3,7 @@ import SwiftUI
 /// Providers in display order. Add new vendors here.
 let allProviders: [any UsageProvider] = [
     ClaudeCodeProvider(),
+    AntigravityProvider(),
 ]
 
 // Synchronous entry point on purpose: an `async` main keeps the main queue
@@ -35,16 +36,17 @@ enum Entry {
 struct AIUsageApp: App {
     @State private var store = UsageStore(providers: allProviders)
     @AppStorage(Settings.showTimeLeft) private var showTimeLeft = true
+    @AppStorage(Settings.menuBarStyle) private var style = Settings.defaultStyle
+    @AppStorage(Settings.brandColours) private var brandColours = false
 
     var body: some Scene {
         MenuBarExtra {
             UsagePanel(store: store)
         } label: {
-            MenuBarLabel(percent: store.headlineLimit?.percent,
-                         resetsAt: store.headlineLimit?.resetsAt,
-                         showCaption: showTimeLeft,
-                         warning: store.hasFailure,
-                         now: store.now)
+            MenuBarLabel(model: LabelModel(
+                style: style, headline: store.headlineLimit, vendors: store.vendorHeadlines,
+                showTimeLeft: showTimeLeft, brandColours: brandColours,
+                warning: store.hasFailure, now: store.now))
         }
         .menuBarExtraStyle(.window)
     }
@@ -53,4 +55,10 @@ struct AIUsageApp: App {
 enum Settings {
     /// Show "1 DAY LEFT" under the menu bar percentage.
     static let showTimeLeft = "showTimeLeft"
+    /// How the menu bar shows the vendors: a `MenuBarStyle` raw value.
+    static let menuBarStyle = "menuBarStyle"
+    /// Vendor marks and bars in their own colours in the menu bar.
+    static let brandColours = "brandColours"
+    /// Each vendor's mark in the menu bar's own colour (mockup option C).
+    static let defaultStyle = MenuBarStyle.icons
 }

@@ -43,6 +43,7 @@
 </ol>
 <h2>Vendors</h2><ol>
 <li><a href="claude-code">Claude Code</a></li>
+<li><a href="google-antigravity">Google Antigravity</a></li>
 <li><a href="vendors">Vendors</a></li>
 </ol>
 <h2>Reference</h2><ol>
@@ -65,6 +66,8 @@
 </li>
 <li><a href="#the-numbers-look-out-of-date">The numbers look out of date</a>
 </li>
+<li><a href="#antigravity-is-missing">Antigravity is missing</a>
+</li>
 <li><a href="#the-percentage-is-lower-than-the-one-on-claudeai">The percentage is lower than the one on claude.ai</a>
 </li>
 <li><a href="#check-it-from-the-terminal">Check it from the terminal</a>
@@ -83,16 +86,18 @@
 <h2 id="the-menu-bar-shows-">The menu bar shows –<a class="anchor" href="#the-menu-bar-shows-" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>It has just started.</strong> The first fetch takes a second or two.</li>
-<li><strong>No vendor could be read.</strong> Open the panel: each vendor&#x27;s section says why. For Claude Code, <a href="claude-code#messages-and-what-to-do">Claude Code</a> lists every message and what to do.</li>
+<li><strong>No vendor could be read.</strong> Open the panel: each vendor&#x27;s section says why. <a href="claude-code#messages-and-what-to-do">Claude Code</a> and <a href="google-antigravity#messages-and-what-to-do">Google Antigravity</a> list every message and what to do.</li>
 </ul>
 <h2 id="the-numbers-look-out-of-date">The numbers look out of date<a class="anchor" href="#the-numbers-look-out-of-date" aria-label="Link to this section">#</a></h2>
 <p>The app refreshes every 5 minutes. The <code>Updated</code> line in the panel says when the numbers were fetched; click <strong>Refresh</strong> to fetch them now. If a refresh fails, the panel keeps the last good numbers, faded, under the error.</p>
+<h2 id="antigravity-is-missing">Antigravity is missing<a class="anchor" href="#antigravity-is-missing" aria-label="Link to this section">#</a></h2>
+<p>If the Antigravity section says <code>Antigravity CLI (agy) not found</code>, the app could not find <code>agy</code>. Install it, or check that <code>agy</code> runs in a terminal. If it is signed out, run <code>agy</code> and sign in: the app never opens the sign-in page for you.</p>
 <h2 id="the-percentage-is-lower-than-the-one-on-claudeai">The percentage is lower than the one on claude.ai<a class="anchor" href="#the-percentage-is-lower-than-the-one-on-claudeai" aria-label="Link to this section">#</a></h2>
 <p>The menu bar shows the highest of your <em>active</em> limits. A limit that is not in effect right now, such as a per-model weekly limit you have not used, is left out. Open the panel to see every limit.</p>
 <h2 id="check-it-from-the-terminal">Check it from the terminal<a class="anchor" href="#check-it-from-the-terminal" aria-label="Link to this section">#</a></h2>
 <p>The app can fetch every vendor once and print the result, without its menu bar. From the repository folder:</p>
 <figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>.build/debug/AIUsage --print</code></pre></figure>
-<p>It prints each vendor&#x27;s plan, limits, extra usage and any error, in plain text.</p>
+<p>It prints each vendor&#x27;s plan, limits, extra usage, AI credits and any error, in plain text.</p>
 <h2 id="watch-the-apps-log">Watch the app&#x27;s log<a class="anchor" href="#watch-the-apps-log" aria-label="Link to this section">#</a></h2>
 <p>Each refresh writes one line to the system log. To watch them as they happen:</p>
 <figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>log stream --predicate &#x27;subsystem == &quot;com.roundrect.aiusage&quot;&#x27;</code></pre></figure>
@@ -105,8 +110,9 @@
 </div>
 <ul class="pager">
 <li class="prev"><a href="vendors" rel="prev"><small>&larr; Previous</small><b>Vendors</b></a></li>
+<li class="next"><a href="google-antigravity" rel="next"><small>Next &rarr;</small><b>Google Antigravity</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/johnoscott/ai-usage-macos/blob/main/manual/06-troubleshooting-and-faq.md">Edit this page on GitHub</a> &middot; Chapter 6 of 6</p>
+<p class="edit"><a href="https://github.com/johnoscott/ai-usage-macos/blob/main/manual/06-troubleshooting-and-faq.md">Edit this page on GitHub</a> &middot; Chapter 6 of 7</p>
 </article>
 <nav class="toc" aria-label="On this page">
 <h2>On this page</h2>
@@ -114,6 +120,8 @@
 <li><a href="#the-menu-bar-shows-">The menu bar shows –</a>
 </li>
 <li><a href="#the-numbers-look-out-of-date">The numbers look out of date</a>
+</li>
+<li><a href="#antigravity-is-missing">Antigravity is missing</a>
 </li>
 <li><a href="#the-percentage-is-lower-than-the-one-on-claudeai">The percentage is lower than the one on claude.ai</a>
 </li>
