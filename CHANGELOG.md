@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15 — 003 Stale Usage Warning
+
+### Added
+- An orange dot after the menu bar percentage when a vendor could not be updated, so old numbers no longer look current.
+
+### Fixed
+- Claude Code usage stopped updating ("Keychain entry has no OAuth token") when a blank Claude Code login sat in the Keychain beside the real one. The app now finds the real one.
+- The time left under the menu bar percentage counts down between updates instead of freezing.
+- A reset time that has passed reads "Reset Sat 2:59 AM · waiting for new numbers" instead of looking like time still to go.
+
 ## 2026-12-10 — 002 Docs Site
 
 ### Added
