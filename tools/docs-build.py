@@ -45,7 +45,7 @@ WARNING_LEADS = (
 # chapter fails the build until it is placed here.
 GROUPS = [
     ('Start here', [(1, 'Getting started'), (2, 'The menu bar and panel')]),
-    ('Vendors', [(3, 'Claude Code'), (5, 'Vendors')]),
+    ('Vendors', [(3, 'Claude Code'), (7, 'Google Antigravity'), (5, 'Vendors')]),
     ('Reference', [(4, 'Privacy and credentials'), (6, 'Troubleshooting and FAQ')]),
 ]
 # The chapter header's summary is the opening sentence of the page (see summary_of); these pages open with a notice.

@@ -57,6 +57,10 @@ they are separate parts of the model.
 | 3 | Cloud Code API direct (`v1internal:retrieveUserQuotaSummary`, `retrieveUserQuota`, `loadCodeAssist`) | Works, but needs Antigravity's client identity and a Google token that lasts about 1 h. Reusing Antigravity's OAuth client is reported to breach Google's ToS and risk suspension. **Don't.** |
 
 - **Response shape:** `groups[] {name, buckets[] {id, window: "weekly"|"5h", remaining_fraction, reset_time}}`
+  - **2026-12-15 (agy 1.5.30):** `reset_time` is **omitted** for a window that hasn't started; treat both that and
+    epoch 1970 as "not started". Signed out, agy prints `Authentication required` on stderr, **opens Google's
+    sign-in page with `open <url>` (found on PATH)** and waits; its JSON error only comes when it is killed. The app
+    puts a no-op `open` first on agy's PATH, stops agy on that stderr line, and backs off 30 min.
   - There are two groups: **Gemini models** and **Claude + GPT models**,
     each with a weekly and a 5-hour bucket.
   - `reset_time` = Unix epoch (1970) means "window not started" → inactive.

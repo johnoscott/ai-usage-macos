@@ -12,11 +12,15 @@ enum DocShots {
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 
         let shots: [(String, AnyView)] = [
-            ("panel.png", AnyView(panelFrame(UsagePanel(store: UsageStore(fixed: [entry(.loaded(sample))]))))),
+            ("panel.png", AnyView(panelFrame(UsagePanel(store: UsageStore(fixed: [
+                entry(.loaded(sample)), agyEntry(.loaded(agySample)),
+            ]))))),
             ("panel-error.png", AnyView(panelFrame(UsagePanel(store: UsageStore(fixed: [
                 entry(.failed("Claude Code login expired — run `claude` once to refresh it.", last: sample)),
+                agyEntry(.loaded(agySample)),
             ]))))),
             ("menu-bar.png", AnyView(menuBars)),
+            ("menu-bar-styles.png", AnyView(styleSheet)),
         ]
         for (name, view) in shots {
             let png = snapshot(view)
@@ -49,8 +53,38 @@ enum DocShots {
         )
     }
 
+    /// Antigravity two days into its week: Gemini in use, the Claude & GPT group not started.
+    private static var agySample: ProviderSnapshot {
+        let group = "Models within this group: Gemini models."
+        return ProviderSnapshot(
+            limits: [
+                LimitWindow(id: "gemini-weekly", label: "Gemini · weekly", percent: 41,
+                            resetsAt: now.addingTimeInterval(4 * 86_400 + 7 * 3600), detail: group),
+                LimitWindow(id: "gemini-5h", label: "Gemini · 5-hour", percent: 12,
+                            resetsAt: now.addingTimeInterval(2 * 3600 + 10 * 60), detail: group),
+                LimitWindow(id: "3p-weekly", label: "Claude & GPT · weekly", percent: 0, resetsAt: nil, isActive: false),
+                LimitWindow(id: "3p-5h", label: "Claude & GPT · 5-hour", percent: 0, resetsAt: nil, isActive: false),
+            ],
+            credits: Credits(remaining: 1240, upgradeURL: URL(string: "https://example.invalid/upgrade")),
+            fetchedAt: now.addingTimeInterval(-90)
+        )
+    }
+
     private static func entry(_ state: UsageStore.State) -> UsageStore.Entry {
         UsageStore.Entry(provider: ClaudeCodeProvider(), state: state)
+    }
+
+    private static func agyEntry(_ state: UsageStore.State) -> UsageStore.Entry {
+        UsageStore.Entry(provider: AntigravityProvider(), state: state)
+    }
+
+    private static func label(_ style: MenuBarStyle, colours: Bool = false, warning: Bool = false) -> LabelModel {
+        let claude = sample.headlineLimit, agy = agySample.headlineLimit
+        return LabelModel(
+            style: style, headline: [claude, agy].compactMap { $0 }.max { $0.percent < $1.percent },
+            vendors: [.init(id: "claude-code", limit: claude, failed: false),
+                      .init(id: "antigravity", limit: agy, failed: warning)],
+            showTimeLeft: true, brandColours: colours, warning: warning, now: now)
     }
 
     // MARK: - Frames
@@ -66,22 +100,44 @@ enum DocShots {
             .background(Color(white: 0.9))
     }
 
-    /// The menu bar item in a light and a dark menu bar.
+    /// The menu bar item, as it starts, in a light and a dark menu bar.
     private static var menuBars: some View {
         VStack(spacing: 0) {
-            menuBar(dark: false)
-            menuBar(dark: true)
+            menuBar(label(Settings.defaultStyle), dark: false)
+            menuBar(label(Settings.defaultStyle), dark: true)
         }
     }
 
-    private static func menuBar(dark: Bool) -> some View {
-        HStack(spacing: 18) {
+    /// Every menu bar style, one colour and in vendor colours, light and dark.
+    private static var styleSheet: some View {
+        let rows: [(String, LabelModel)] = MenuBarStyle.allCases.flatMap { style -> [(String, LabelModel)] in
+            style == .headline
+                ? [(style.title, label(style))]
+                : [(style.title, label(style)), ("\(style.title), vendor colours", label(style, colours: true))]
+        } + [("Each vendor, Antigravity not updating", label(.icons, warning: true))]
+        return VStack(alignment: .leading, spacing: 10) {
+            ForEach(rows.indices, id: \.self) { i in
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(rows[i].0).font(.system(size: 12, weight: .semibold)).foregroundStyle(.black)
+                    HStack(spacing: 8) {
+                        menuBar(rows[i].1, dark: false)
+                        menuBar(rows[i].1, dark: true)
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(Color.white)
+    }
+
+    private static func menuBar(_ model: LabelModel, dark: Bool) -> some View {
+        // The same image the real status item shows: a template tinted like the menu bar tints it, or a
+        // full-colour image drawn in the menu bar's ink.
+        let image = MenuBarLabel.render(model, ink: dark ? .white : .black)
+        return HStack(spacing: 18) {
             Spacer()
             Image(systemName: "wifi")
-            // The same template image the real status item shows, tinted like the menu bar tints it.
-            Image(nsImage: MenuBarLabel.render(
-                percent: 64, caption: MenuBarLabel.timeLeftCaption(until: weeklyReset, now: now)))
-                .renderingMode(.template)
+            Image(nsImage: image).renderingMode(image.isTemplate ? .template : .original)
             Text(now.formatted(.dateTime.weekday(.abbreviated).hour().minute()))
         }
         .font(.system(size: 13))

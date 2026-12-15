@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>The menu bar and panel — AI Usage manual</title>
-<meta name="description" content="The menu bar shows one number: the highest usage across every limit the app knows about.">
+<meta name="description" content="The menu bar shows how much of your limits you have used: each vendor&#x27;s figure, or one number for all of them.">
 <link rel="canonical" href="https://johnoscott.github.io/ai-usage-macos/the-menu-bar-and-panel">
 <link rel="alternate" type="text/markdown" href="https://johnoscott.github.io/ai-usage-macos/the-menu-bar-and-panel.md">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="AI Usage">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="The menu bar and panel — AI Usage manual">
-<meta property="og:description" content="The menu bar shows one number: the highest usage across every limit the app knows about.">
+<meta property="og:description" content="The menu bar shows how much of your limits you have used: each vendor&#x27;s figure, or one number for all of them.">
 <meta property="og:url" content="https://johnoscott.github.io/ai-usage-macos/the-menu-bar-and-panel">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The menu bar and panel — AI Usage manual">
-<meta name="twitter:description" content="The menu bar shows one number: the highest usage across every limit the app knows about.">
+<meta name="twitter:description" content="The menu bar shows how much of your limits you have used: each vendor&#x27;s figure, or one number for all of them.">
 <link rel="stylesheet" href="site.css?v=ad6a84c0">
 <link rel="stylesheet" href="docs.css?v=fec1fb45">
 <script defer src="docs.js?v=a2a39b76"></script>
@@ -43,6 +43,7 @@
 </ol>
 <h2>Vendors</h2><ol>
 <li><a href="claude-code">Claude Code</a></li>
+<li><a href="google-antigravity">Google Antigravity</a></li>
 <li><a href="vendors">Vendors</a></li>
 </ol>
 <h2>Reference</h2><ol>
@@ -57,12 +58,14 @@
 <header class="chead">
 <p class="eyebrow">Chapter 2</p>
 <h1>The menu bar and panel</h1>
-<p class="summary">The menu bar shows one number: the highest usage across every limit the app knows about.</p>
+<p class="summary">The menu bar shows how much of your limits you have used: each vendor&#x27;s figure, or one number for all of them.</p>
 </header>
 <details class="toc-m"><summary>On this page</summary>
 <ol>
 <li><a href="#the-menu-bar">The menu bar</a>
-</li>
+<ol>
+<li><a href="#other-ways-to-show-it">Other ways to show it</a></li>
+</ol></li>
 <li><a href="#the-panel">The panel</a>
 <ol>
 <li><a href="#limits">Limits</a></li>
@@ -74,16 +77,26 @@
 </details>
 <div class="prose">
 <!-- manual text -->
-<p>The menu bar shows one number: the highest usage across every limit the app knows about. Click it to see every limit, its bar and when it resets.</p>
+<p>The menu bar shows how much of your limits you have used: each vendor&#x27;s figure, or one number for all of them. Click it to see every limit, its bar and when it resets.</p>
 <h2 id="the-menu-bar">The menu bar<a class="anchor" href="#the-menu-bar" aria-label="Link to this section">#</a></h2>
-<p>A gauge icon followed by a percentage, for example <code>58%</code>. It is the most-used of your <em>active</em> limits, rounded to a whole number. While the app is still fetching, or when no limit could be read, it shows <code>–</code> instead.</p>
-<p>Under the percentage, in small capitals, is the time left before that limit resets, such as <code>2 DAYS LEFT</code>. Under a day it counts in hours (<code>5 HRS LEFT</code>), and under an hour in minutes (<code>40 MIN LEFT</code>). It shows <code>RESETTING</code> once the reset time has passed and the new numbers have not arrived yet.</p>
-<figure class="shot"><div class="frame"><img src="images/menu-bar.png" alt="The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar." width="720" height="104" loading="lazy" decoding="async"></div><figcaption>The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar.</figcaption></figure>
-<p>An orange dot after the percentage means the app could not update: the last fetch for at least one vendor failed, so the numbers may be out of date. Open the panel to see why. The dot goes away after the next fetch that works.</p>
-<p>To hide the time left and show the percentage on its own, clear <strong>Show time left in menu bar</strong> at the bottom of the panel.</p>
+<p>To start with, it shows each vendor&#x27;s mark followed by a percentage: the most-used of that vendor&#x27;s <em>active</em> limits, rounded to a whole number. While the app is still fetching, or when no limit could be read, it shows <code>–</code> instead.</p>
+<p>Under each percentage, in small capitals, is the time left before that limit resets, such as <code>2 DAYS</code>. Under a day it counts in hours (<code>5 HRS</code>), and under an hour in minutes (<code>40 MIN</code>). It shows <code>RESETTING</code> once the reset time has passed and the new numbers have not arrived yet.</p>
+<figure class="shot"><div class="frame"><img src="images/menu-bar.png" alt="The menu bar item: the Claude Code mark with 64% and 2 DAYS underneath, then the Antigravity mark with 41% and 4 DAYS, in a light and a dark menu bar." width="720" height="104" loading="lazy" decoding="async"></div><figcaption>The menu bar item: the Claude Code mark with 64% and 2 DAYS underneath, then the Antigravity mark with 41% and 4 DAYS, in a light and a dark menu bar.</figcaption></figure>
+<h3 id="other-ways-to-show-it">Other ways to show it<a class="anchor" href="#other-ways-to-show-it" aria-label="Link to this section">#</a></h3>
+<p>Choose one under <strong>Menu bar shows</strong> at the bottom of the panel:</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table: Other ways to show it"><table>
+<thead><tr><th scope="col">Choice</th><th scope="col">What it shows</th></tr></thead>
+<tbody>
+<tr><td>One headline</td><td>A gauge and the most-used limit across every vendor, with <code>2 DAYS LEFT</code> underneath.</td></tr><tr><td>Each vendor</td><td>Each vendor&#x27;s mark and percentage, with its time left. The one you start with.</td></tr><tr><td>Bars</td><td>A thin bar per vendor, one above the other, each beside its mark.</td></tr><tr><td>Bars with figures</td><td>The same bars, each with its percentage.</td></tr><tr><td>Most-used vendor</td><td>The vendor closest to its limit, with its percentage and time left; the others as small faded marks.</td></tr>
+</tbody></table></div>
+<p>With only one vendor (for example, when <code>agy</code> is not installed), every choice shows the headline.</p>
+<p>Tick <strong>Vendor colours in menu bar</strong> to draw the marks and bars in each vendor&#x27;s own colours. Otherwise they are drawn in the menu bar&#x27;s colour, like every other item there.</p>
+<figure class="shot"><div class="frame"><img src="images/menu-bar-styles.png" alt="Every choice in a light and a dark menu bar, in the menu bar&#x27;s colour and in vendor colours, and Each vendor with an orange dot for a vendor that could not update." width="1520" height="1124" loading="lazy" decoding="async"></div><figcaption>Every choice in a light and a dark menu bar, in the menu bar&#x27;s colour and in vendor colours, and Each vendor with an orange dot for a vendor that could not update.</figcaption></figure>
+<p>An orange dot means the app could not update: the last fetch for that vendor failed, so its numbers may be out of date. It sits after that vendor&#x27;s figure, or after the percentage in One headline. Open the panel to see why. The dot goes away after the next fetch that works.</p>
+<p>To hide the time left, clear <strong>Show time left in menu bar</strong> at the bottom of the panel.</p>
 <h2 id="the-panel">The panel<a class="anchor" href="#the-panel" aria-label="Link to this section">#</a></h2>
-<p>Each vendor has its own section. Its heading has the vendor&#x27;s name and, on the right, your plan, such as <code>Max 20x</code>.</p>
-<figure class="shot"><div class="frame"><img src="images/panel.png" alt="The panel for a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, and a faded weekly Fable limit at 12% that is not in effect. Below them, the split between Claude Code and chats, extra usage turned off, when the numbers were updated, and the Show time left in menu bar checkbox, ticked." width="736" height="762" loading="lazy" decoding="async"></div><figcaption>The panel for a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, and a faded weekly Fable limit at 12% that is not in effect. Below them, the split between Claude Code and chats, extra usage turned off, when the numbers were updated, and the Show time left in menu bar checkbox, ticked.</figcaption></figure>
+<p>Each vendor has its own section. Its heading has the vendor&#x27;s mark and name and, on the right, your plan when the vendor reports it, such as <code>Max 20x</code>.</p>
+<figure class="shot"><div class="frame"><img src="images/panel.png" alt="The panel. Claude Code on a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, a faded weekly Fable limit at 12%, the split between Claude Code and chats, and extra usage turned off. Antigravity: Gemini weekly at 41% and Gemini 5-hour at 12%, the Claude &amp; GPT limits faded as not started, and 1,240 AI credits. Below them, the Menu bar shows choice set to Each vendor and the two checkboxes." width="736" height="1454" loading="lazy" decoding="async"></div><figcaption>The panel. Claude Code on a Max 5x plan: the 5-hour session at 23% with a green bar, the weekly limit for all models at 64% with an orange bar, a faded weekly Fable limit at 12%, the split between Claude Code and chats, and extra usage turned off. Antigravity: Gemini weekly at 41% and Gemini 5-hour at 12%, the Claude &amp; GPT limits faded as not started, and 1,240 AI credits. Below them, the Menu bar shows choice set to Each vendor and the two checkboxes.</figcaption></figure>
 <h3 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h3>
 <p>Each limit has a row:</p>
 <ul>
@@ -97,13 +110,16 @@
 <tbody>
 <tr><td>Green</td><td>under 60%</td></tr><tr><td>Orange</td><td>60% to 84%</td></tr><tr><td>Red</td><td>85% or more</td></tr>
 </tbody></table></div>
-<p>A limit that exists on your plan but is not in effect right now is shown faded. If the vendor reports no limits at all, the section says <code>No active limits reported.</code></p>
+<p>A limit that exists on your plan but is not in effect right now is shown faded. A limit that has not started yet, such as an Antigravity group you have not used, is faded at 0% and says <code>Not started: begins when you first use it</code>. If the vendor reports no limits at all, the section says <code>No active limits reported.</code></p>
 <h3 id="below-the-limits">Below the limits<a class="anchor" href="#below-the-limits" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Where it went.</strong> A line such as <code>Claude Code 100%</code> splits this week&#x27;s usage by where you used it (Claude Code, chats and so on), when the vendor reports it.</li>
+<li><strong>AI credits.</strong> Antigravity&#x27;s credits for use past your limits, and <strong>Get more</strong> to buy them.</li>
 <li><strong>Extra usage.</strong> Pay-as-you-go spending past your plan&#x27;s limits. It shows the amount used and the monthly cap, or <code>off</code> with the amount used when you have not turned it on.</li>
 <li><strong>Updated.</strong> How long ago these numbers were fetched, as a timer that keeps counting up.</li>
-<li><strong>Show time left in menu bar.</strong> Turns the time-left line under the menu bar percentage on or off. It is on to start with.</li>
+<li><strong>Menu bar shows.</strong> How the menu bar shows the vendors (see above).</li>
+<li><strong>Show time left in menu bar.</strong> Turns the time-left line under the menu bar percentages on or off. It is on to start with.</li>
+<li><strong>Vendor colours in menu bar.</strong> Draws the marks and bars in each vendor&#x27;s own colours.</li>
 </ul>
 <h2 id="refreshing">Refreshing<a class="anchor" href="#refreshing" aria-label="Link to this section">#</a></h2>
 <p>The app fetches new numbers when it starts and then every 5 minutes. Click <strong>Refresh</strong> at the bottom of the panel to fetch them now.</p>
@@ -114,13 +130,15 @@
 <li class="prev"><a href="getting-started" rel="prev"><small>&larr; Previous</small><b>Getting started</b></a></li>
 <li class="next"><a href="claude-code" rel="next"><small>Next &rarr;</small><b>Claude Code</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/johnoscott/ai-usage-macos/blob/main/manual/02-the-menu-bar-and-panel.md">Edit this page on GitHub</a> &middot; Chapter 2 of 6</p>
+<p class="edit"><a href="https://github.com/johnoscott/ai-usage-macos/blob/main/manual/02-the-menu-bar-and-panel.md">Edit this page on GitHub</a> &middot; Chapter 2 of 7</p>
 </article>
 <nav class="toc" aria-label="On this page">
 <h2>On this page</h2>
 <ol>
 <li><a href="#the-menu-bar">The menu bar</a>
-</li>
+<ol>
+<li><a href="#other-ways-to-show-it">Other ways to show it</a></li>
+</ol></li>
 <li><a href="#the-panel">The panel</a>
 <ol>
 <li><a href="#limits">Limits</a></li>
