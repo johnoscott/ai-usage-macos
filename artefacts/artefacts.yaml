@@ -8,3 +8,8 @@ artefacts:
     created: '2026-12-15T02:06:57Z'
     template: mockup-hifi
     feature: '004'
+    description: 'Feature 004 mockups: six ways to show Claude Code and Google Antigravity
+      in the menu bar, and three panel layouts.'
+    tags:
+    - mockup
+    - ux
