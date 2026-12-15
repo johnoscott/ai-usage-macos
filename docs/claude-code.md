@@ -41,7 +41,7 @@ When a fetch fails, the Claude Code section of the panel shows one of these mess
 
 - `Claude Code Keychain entry has no OAuth token (API-key logins have no plan limits).`
 
-  Claude Code is set up with an API key, not a Claude account. API keys are billed per token and have no plan limits to show.
+  Claude Code is set up with an API key, not a Claude account. API keys are billed per token and have no plan limits to show. If you do sign in with a Claude account, run `claude` once and click **Refresh**.
 
 - `Anthropic usage endpoint returned HTTP 500.`
 

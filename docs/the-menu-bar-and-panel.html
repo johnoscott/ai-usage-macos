@@ -79,6 +79,7 @@
 <p>A gauge icon followed by a percentage, for example <code>58%</code>. It is the most-used of your <em>active</em> limits, rounded to a whole number. While the app is still fetching, or when no limit could be read, it shows <code>–</code> instead.</p>
 <p>Under the percentage, in small capitals, is the time left before that limit resets, such as <code>2 DAYS LEFT</code>. Under a day it counts in hours (<code>5 HRS LEFT</code>), and under an hour in minutes (<code>40 MIN LEFT</code>). It shows <code>RESETTING</code> once the reset time has passed and the new numbers have not arrived yet.</p>
 <figure class="shot"><div class="frame"><img src="images/menu-bar.png" alt="The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar." width="720" height="104" loading="lazy" decoding="async"></div><figcaption>The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar.</figcaption></figure>
+<p>An orange dot after the percentage means the app could not update: the last fetch for at least one vendor failed, so the numbers may be out of date. Open the panel to see why. The dot goes away after the next fetch that works.</p>
 <p>To hide the time left and show the percentage on its own, clear <strong>Show time left in menu bar</strong> at the bottom of the panel.</p>
 <h2 id="the-panel">The panel<a class="anchor" href="#the-panel" aria-label="Link to this section">#</a></h2>
 <p>Each vendor has its own section. Its heading has the vendor&#x27;s name and, on the right, your plan, such as <code>Max 20x</code>.</p>
@@ -88,7 +89,7 @@
 <ul>
 <li><strong>Its name</strong>, such as <code>Weekly · all models</code> or <code>5-hour session</code>. A limit that applies to one model names it, such as <code>Weekly · Fable</code>.</li>
 <li><strong>The percentage used</strong>, and a bar showing the same.</li>
-<li><strong>When it resets</strong>: a line starting <code>Resets</code>, with the time left as a countdown and then the day and time it resets.</li>
+<li><strong>When it resets</strong>: a line starting <code>Resets</code>, with the time left as a countdown and then the day and time it resets. Once that time has passed, the line reads <code>Reset</code> followed by the day and time, and then <code>waiting for new numbers</code>, until the next fetch brings the new limit.</li>
 </ul>
 <p>The bar&#x27;s colour tells you how close you are:</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table: Limits"><table>
@@ -106,7 +107,7 @@
 </ul>
 <h2 id="refreshing">Refreshing<a class="anchor" href="#refreshing" aria-label="Link to this section">#</a></h2>
 <p>The app fetches new numbers when it starts and then every 5 minutes. Click <strong>Refresh</strong> at the bottom of the panel to fetch them now.</p>
-<p>If a fetch fails, the section shows the reason in orange, with the last good numbers faded underneath. <a href="troubleshooting-and-faq">Troubleshooting and FAQ</a> lists the reasons and what to do.</p>
+<p>If a fetch fails, the menu bar shows an orange dot, and the section shows the reason in orange, with the last good numbers faded underneath. <a href="troubleshooting-and-faq">Troubleshooting and FAQ</a> lists the reasons and what to do.</p>
 <!-- /manual text -->
 </div>
 <ul class="pager">

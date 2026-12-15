@@ -10,6 +10,8 @@ Under the percentage, in small capitals, is the time left before that limit rese
 
 ![The menu bar item, a gauge and 64% with 2 DAYS LEFT underneath, in a light and a dark menu bar.](images/menu-bar.png)
 
+An orange dot after the percentage means the app could not update: the last fetch for at least one vendor failed, so the numbers may be out of date. Open the panel to see why. The dot goes away after the next fetch that works.
+
 To hide the time left and show the percentage on its own, clear **Show time left in menu bar** at the bottom of the panel.
 
 ## The panel
@@ -24,7 +26,7 @@ Each limit has a row:
 
 - **Its name**, such as `Weekly · all models` or `5-hour session`. A limit that applies to one model names it, such as `Weekly · Fable`.
 - **The percentage used**, and a bar showing the same.
-- **When it resets**: a line starting `Resets`, with the time left as a countdown and then the day and time it resets.
+- **When it resets**: a line starting `Resets`, with the time left as a countdown and then the day and time it resets. Once that time has passed, the line reads `Reset` followed by the day and time, and then `waiting for new numbers`, until the next fetch brings the new limit.
 
 The bar's colour tells you how close you are:
 
@@ -47,4 +49,4 @@ A limit that exists on your plan but is not in effect right now is shown faded. 
 
 The app fetches new numbers when it starts and then every 5 minutes. Click **Refresh** at the bottom of the panel to fetch them now.
 
-If a fetch fails, the section shows the reason in orange, with the last good numbers faded underneath. [Troubleshooting and FAQ](06-troubleshooting-and-faq.md) lists the reasons and what to do.
+If a fetch fails, the menu bar shows an orange dot, and the section shows the reason in orange, with the last good numbers faded underneath. [Troubleshooting and FAQ](06-troubleshooting-and-faq.md) lists the reasons and what to do.

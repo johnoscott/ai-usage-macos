@@ -141,9 +141,15 @@ private struct LimitRow: View {
             }
             UsageBar(fraction: limit.percent / 100, color: tint)
             if let resetsAt = limit.resetsAt {
-                Text("Resets \(resetsAt, style: .relative) · \(resetsAt.formatted(.dateTime.weekday(.abbreviated).hour().minute()))")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                TimelineView(.periodic(from: .now, by: 30)) { context in
+                    let when = resetsAt.formatted(.dateTime.weekday(.abbreviated).hour().minute())
+                    // A relative time in the past reads like one in the future ("2 days, 5 hr"), so say it.
+                    Text(resetsAt > context.date
+                         ? "Resets \(resetsAt, style: .relative) · \(when)"
+                         : "Reset \(when) · waiting for new numbers")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .opacity(limit.isActive ? 1 : 0.55)

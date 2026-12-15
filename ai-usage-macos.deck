@@ -12,7 +12,6 @@ workspace:
     artifacts.defaultOpenMode: preview
     artifacts.directory: artifacts
     artifacts.watchedByDefault: true
-    codingAgent.chat.linkOpenPreference: browserComponent
     debugGenerateMarkdown: false
     debugMarkdownPeriod: 5
     deck.actionBar.inactiveKinds: []

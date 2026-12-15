@@ -51,10 +51,27 @@ struct ClaudeCodeProvider: UsageProvider {
         var rateLimitTier: String?
     }
 
+    /// There can be more than one `Claude Code-credentials` item: current Claude Code keeps its login under
+    /// the macOS user name, and an older or signed-out item (account `unknown`) can sit beside it with its
+    /// tokens blanked. A lookup by service alone returns whichever comes first, so ask for the user's own
+    /// item first, then any, and take the first that holds a token.
     static func readCredentials() throws -> Credentials {
+        var found = false
+        for account in [NSUserName(), nil] {
+            guard let data = try keychainItem(account: account) else { continue }
+            found = true
+            if let creds = parse(credentials: data) { return creds }
+        }
+        throw found
+            ? ProviderError("Claude Code Keychain entry has no OAuth token (API-key logins have no plan limits).")
+            : ProviderError("No Claude Code login in the Keychain — sign in with `claude` first.")
+    }
+
+    private static func keychainItem(account: String?) throws -> Data? {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/security")
-        process.arguments = ["find-generic-password", "-s", keychainService, "-w"]
+        process.arguments = ["find-generic-password", "-s", keychainService]
+            + (account.map { ["-a", $0] } ?? []) + ["-w"]
         let out = Pipe()
         process.standardOutput = out
         process.standardError = Pipe()
@@ -63,16 +80,14 @@ struct ClaudeCodeProvider: UsageProvider {
         }
         let data = out.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            throw ProviderError("No Claude Code login in the Keychain — sign in with `claude` first.")
-        }
+        return process.terminationStatus == 0 ? data : nil
+    }
 
+    private static func parse(credentials data: Data) -> Credentials? {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let oauth = root["claudeAiOauth"] as? [String: Any],
               let token = oauth["accessToken"] as? String, !token.isEmpty
-        else {
-            throw ProviderError("Claude Code Keychain entry has no OAuth token (API-key logins have no plan limits).")
-        }
+        else { return nil }
         let expiresAt = (oauth["expiresAt"] as? NSNumber).map {
             Date(timeIntervalSince1970: $0.doubleValue / 1000)
         }
