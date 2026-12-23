@@ -13,3 +13,18 @@ artefacts:
     tags:
     - mockup
     - ux
+  005-progress-dashboards:
+    title: 'Progress dashboards: plan and templates'
+    source: artefacts/005-progress-dashboards
+    kind: html
+    created: '2026-12-23T05:53:50Z'
+    template: mockup-hifi
+    feature: '005'
+    description: 'The plan for feature 005 and its template designs: principles, how
+      data flows from sdlc''s files to the dashboards, the lifecycle across sdlc phases,
+      the shared parts, seven templates in S, M and L sizes, three outputs (SwiftUI,
+      A2UI, HTML), proposed phases and open decisions.'
+    tags:
+    - mockup
+    - plan
+    - ux
