@@ -37,7 +37,12 @@ Requires macOS 14+ and Xcode / Swift 6.
 make dev      # debug build, assemble build/AI Usage.app, relaunch
 .build/debug/AIUsage --print   # fetch every provider once and print, no UI
 make test     # unit tests (parsers, command runner, store)
+make release  # universal build, Developer ID signed, notarized + stapled, DMG in build/release/
 ```
+
+`make release` needs a `notarytool` credentials profile in your login Keychain
+(`xcrun notarytool store-credentials …`); pass its name as `NOTARY_PROFILE=<name>` and your
+signing identity as `DEVELOPER_ID="Developer ID Application: …"` if they differ from the defaults.
 
 ## The manual
 
